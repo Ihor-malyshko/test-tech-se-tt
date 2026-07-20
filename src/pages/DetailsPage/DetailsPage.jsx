@@ -57,8 +57,6 @@ export default function DetailsPage() {
   const [form, setForm] = useState({
     name: '',
     email: '',
-    date: '',
-    comment: '',
   });
   const [errors, setErrors] = useState({});
   const [notification, setNotification] = useState('');
@@ -144,7 +142,7 @@ export default function DetailsPage() {
     if (!validateForm()) return;
 
     setNotification('Booking successful! We will contact you shortly.');
-    setForm({ name: '', email: '', date: '', comment: '' });
+    setForm({ name: '', email: '' });
     setErrors({});
   }
 
@@ -275,45 +273,27 @@ export default function DetailsPage() {
         </div>
 
         <aside className={styles.bookingCard}>
-          <h2 className={styles.bookingTitle}>Book your camper now</h2>
+          <h2 className={styles.bookingTitle}>Book your campervan now</h2>
           <p className={styles.bookingSubtitle}>Stay connected! We are always ready to help you.</p>
 
           <form className={styles.bookingForm} onSubmit={handleSubmit} noValidate>
             <Input
-              label="Name"
+              id="name"
               name="name"
+              placeholder="Name*"
               value={form.name}
               error={errors.name}
               onChange={handleChange}
             />
             <Input
-              label="Email"
+              id="email"
               name="email"
               type="email"
+              placeholder="Email*"
               value={form.email}
               error={errors.email}
               onChange={handleChange}
             />
-            <Input
-              label="Booking date"
-              name="date"
-              type="date"
-              value={form.date}
-              onChange={handleChange}
-            />
-            <div className={styles.textareaField}>
-              <label className={styles.textareaLabel} htmlFor="comment">
-                Comment
-              </label>
-              <textarea
-                id="comment"
-                name="comment"
-                className={styles.textarea}
-                rows={4}
-                value={form.comment}
-                onChange={handleChange}
-              />
-            </div>
             <Button type="submit" className={styles.submitButton}>
               Send
             </Button>

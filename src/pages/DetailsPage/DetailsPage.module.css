@@ -305,55 +305,36 @@
 .bookingCard {
   width: 400px;
   flex-shrink: 0;
-  padding: 24px;
+  padding: 32px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
 }
 
 .bookingTitle {
-  margin-bottom: 8px;
+  margin: 0 0 8px;
   font-size: 20px;
   font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text);
 }
 
 .bookingSubtitle {
-  margin-bottom: 24px;
+  margin: 0 0 24px;
   font-size: 16px;
   line-height: 1.5;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .bookingForm {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-.textareaField {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.textareaLabel {
-  font-size: 16px;
-  font-weight: 400;
-  color: var(--color-text);
-}
-
-.textarea {
-  width: 100%;
-  min-height: 112px;
-  padding: 12px 20px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-input-bg);
-  color: var(--color-text);
-  resize: vertical;
+  gap: 12px;
 }
 
 .submitButton {
   width: 100%;
+  margin-top: 4px;
   padding: 0 24px;
 }
 
