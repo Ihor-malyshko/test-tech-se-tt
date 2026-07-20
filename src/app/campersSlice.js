@@ -14,6 +14,7 @@ const initialState = {
   page: 1,
   limit: 4,
   status: 'loading',
+  isLoadingMore: false,
   error: null,
   filters: initialFilters,
   appliedFilters: initialFilters,
@@ -87,16 +88,17 @@ const campersSlice = createSlice({
         state.error = action.error.message;
       })
       .addCase(loadMoreCampers.pending, (state) => {
-        state.status = 'loading';
+        state.isLoadingMore = true;
         state.error = null;
       })
       .addCase(loadMoreCampers.fulfilled, (state, action) => {
-        state.status = 'succeeded';
+        state.isLoadingMore = false;
         state.page += 1;
         state.items = [...state.items, ...action.payload.items];
         state.total = action.payload.total;
       })
       .addCase(loadMoreCampers.rejected, (state, action) => {
+        state.isLoadingMore = false;
         state.status = 'failed';
         state.error = action.error.message;
       });
