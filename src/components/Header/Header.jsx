@@ -6,7 +6,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.container}>
         <NavLink to="/" className={styles.logo}>
-          Travel<span className={styles.logoAccent}>Trucks</span>
+          TravelTrucks
         </NavLink>
         <nav className={styles.nav}>
           <NavLink

@@ -11,7 +11,7 @@
   padding: 0 64px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 48px;
 }
 
 .logo {
@@ -21,34 +21,19 @@
   color: var(--color-text);
 }
 
-.logoAccent {
-  color: var(--color-accent);
-}
-
 .nav {
+  margin-left: auto;
   display: flex;
-  gap: 40px;
+  gap: 32px;
 }
 
 .link {
-  position: relative;
-  padding: 4px 0 8px;
   font-size: 16px;
-  font-weight: 500;
-  color: var(--color-text);
+  font-weight: 400;
+  color: var(--color-text-muted);
 }
 
 .linkActive {
-  font-weight: 600;
-}
-
-.linkActive::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3px;
-  border-radius: 2px;
-  background-color: var(--color-accent);
+  font-weight: 700;
+  color: var(--color-text);
 }
