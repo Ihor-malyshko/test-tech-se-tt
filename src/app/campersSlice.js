@@ -1,6 +1,5 @@
-import { createSlice } from '@reduxjs/toolkit';
-import { mockCampers } from '@/data/mockCampers';
-import { filterCampers } from '@/utils/camperHelpers';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { getCampers } from '@/api/campers';
 
 const initialFilters = {
   location: '',
@@ -9,9 +8,8 @@ const initialFilters = {
 };
 
 const initialState = {
-  allItems: mockCampers,
-  items: mockCampers.slice(0, 4),
-  total: mockCampers.length,
+  items: [],
+  total: 0,
   page: 1,
   limit: 4,
   status: 'idle',
@@ -20,6 +18,24 @@ const initialState = {
   appliedFilters: initialFilters,
   favorites: [],
 };
+
+export const searchCampers = createAsyncThunk(
+  'campers/searchCampers',
+  async (_, { getState }) => {
+    const { filters, limit } = getState().campers;
+
+    return getCampers({ filters, page: 1, limit });
+  },
+);
+
+export const loadMoreCampers = createAsyncThunk(
+  'campers/loadMoreCampers',
+  async (_, { getState }) => {
+    const { appliedFilters, page, limit } = getState().campers;
+
+    return getCampers({ filters: appliedFilters, page: page + 1, limit });
+  },
+);
 
 const campersSlice = createSlice({
   name: 'campers',
@@ -41,20 +57,6 @@ const campersSlice = createSlice({
         state.filters.equipment.push(key);
       }
     },
-    applyFilters(state) {
-      state.appliedFilters = { ...state.filters };
-      state.page = 1;
-
-      const filtered = filterCampers(state.allItems, state.appliedFilters);
-      state.total = filtered.length;
-      state.items = filtered.slice(0, state.limit);
-    },
-    loadMore(state) {
-      const filtered = filterCampers(state.allItems, state.appliedFilters);
-      const nextPage = state.page + 1;
-      state.page = nextPage;
-      state.items = filtered.slice(0, nextPage * state.limit);
-    },
     toggleFavorite(state, action) {
       const id = action.payload;
       const index = state.favorites.indexOf(id);
@@ -66,15 +68,42 @@ const campersSlice = createSlice({
       }
     },
   },
+  extraReducers: (builder) => {
+    builder
+      .addCase(searchCampers.pending, (state) => {
+        state.status = 'loading';
+        state.error = null;
+        state.page = 1;
+        state.items = [];
+        state.appliedFilters = { ...state.filters };
+      })
+      .addCase(searchCampers.fulfilled, (state, action) => {
+        state.status = 'succeeded';
+        state.items = action.payload.items;
+        state.total = action.payload.total;
+      })
+      .addCase(searchCampers.rejected, (state, action) => {
+        state.status = 'failed';
+        state.error = action.error.message;
+      })
+      .addCase(loadMoreCampers.pending, (state) => {
+        state.status = 'loading';
+        state.error = null;
+      })
+      .addCase(loadMoreCampers.fulfilled, (state, action) => {
+        state.status = 'succeeded';
+        state.page += 1;
+        state.items = [...state.items, ...action.payload.items];
+        state.total = action.payload.total;
+      })
+      .addCase(loadMoreCampers.rejected, (state, action) => {
+        state.status = 'failed';
+        state.error = action.error.message;
+      });
+  },
 });
 
-export const {
-  setLocation,
-  setForm,
-  toggleEquipment,
-  applyFilters,
-  loadMore,
-  toggleFavorite,
-} = campersSlice.actions;
+export const { setLocation, setForm, toggleEquipment, toggleFavorite } =
+  campersSlice.actions;
 
 export default campersSlice.reducer;

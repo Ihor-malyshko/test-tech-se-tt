@@ -1,14 +1,19 @@
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import FiltersSidebar from '@/components/FiltersSidebar/FiltersSidebar';
 import CamperCard from '@/components/CamperCard/CamperCard';
 import Button from '@/components/ui/Button/Button';
-import { loadMore } from '@/app/campersSlice';
+import { loadMoreCampers, searchCampers } from '@/app/campersSlice';
 import styles from './CatalogPage.module.css';
 
 export default function CatalogPage() {
   const dispatch = useDispatch();
   const { items, total } = useSelector((state) => state.campers);
   const hasMore = items.length < total;
+
+  useEffect(() => {
+    dispatch(searchCampers());
+  }, [dispatch]);
 
   return (
     <section className={styles.page}>
@@ -27,7 +32,7 @@ export default function CatalogPage() {
           <Button
             variant="secondary"
             className={styles.loadMore}
-            onClick={() => dispatch(loadMore())}
+            onClick={() => dispatch(loadMoreCampers())}
           >
             Load More
           </Button>

@@ -5,7 +5,7 @@ import Radio from '@/components/ui/Radio/Radio';
 import Button from '@/components/ui/Button/Button';
 import { EQUIPMENT_FILTERS, VEHICLE_TYPES } from '@/constants/filters';
 import {
-  applyFilters,
+  searchCampers,
   setForm,
   setLocation,
   toggleEquipment,
@@ -59,7 +59,10 @@ export default function FiltersSidebar() {
         </div>
       </div>
 
-      <Button className={styles.searchButton} onClick={() => dispatch(applyFilters())}>
+      <Button
+        className={styles.searchButton}
+        onClick={() => dispatch(searchCampers())}
+      >
         Search
       </Button>
     </aside>
