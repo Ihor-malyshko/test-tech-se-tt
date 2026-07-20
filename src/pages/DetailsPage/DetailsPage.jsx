@@ -62,7 +62,11 @@ export default function DetailsPage() {
   }, [id]);
 
   if (status === 'loading') {
-    return <Loader />;
+    return (
+      <section className={`${styles.page} ${styles.loadingContainer}`}>
+        <Loader />
+      </section>
+    );
   }
 
   if (status === 'failed' || !camper) {
