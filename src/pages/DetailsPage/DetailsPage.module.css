@@ -211,76 +211,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-
-.review {
-  display: flex;
   gap: 16px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.review:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background-color: var(--color-input-bg);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.reviewBody {
-  flex: 1;
-  min-width: 0;
-}
-
-.reviewHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.reviewerName {
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.reviewStars {
-  display: inline-flex;
-  gap: 2px;
-}
-
-.reviewStar,
-.reviewStarFilled {
-  font-size: 16px;
-  line-height: 1;
-}
-
-.reviewStar {
-  color: var(--color-border);
-}
-
-.reviewStarFilled {
-  color: var(--color-rating);
-}
-
-.reviewComment {
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--color-text-muted);
 }
 
 .bookingCard {

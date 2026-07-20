@@ -14,31 +14,8 @@ import {
   getCamperFeatureBadges,
   getVehicleDetails,
 } from '@/utils/camperHelpers';
+import ReviewCard from './ReviewCard';
 import styles from './DetailsPage.module.css';
-
-function ReviewStars({ value }) {
-  return (
-    <div className={styles.reviewStars}>
-      {Array.from({ length: 5 }, (_, index) => (
-        <span
-          key={index}
-          className={index < value ? styles.reviewStarFilled : styles.reviewStar}
-        >
-          ★
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function getInitials(name) {
-  return name
-    .split(' ')
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
-}
 
 export default function DetailsPage() {
   const { id } = useParams();
@@ -236,15 +213,8 @@ export default function DetailsPage() {
 
           <ul className={styles.reviews}>
             {(camper.reviews || []).map((review) => (
-              <li key={`${review.reviewer_name}-${review.comment.slice(0, 20)}`} className={styles.review}>
-                <div className={styles.avatar}>{getInitials(review.reviewer_name)}</div>
-                <div className={styles.reviewBody}>
-                  <div className={styles.reviewHeader}>
-                    <span className={styles.reviewerName}>{review.reviewer_name}</span>
-                    <ReviewStars value={review.reviewer_rating} />
-                  </div>
-                  <p className={styles.reviewComment}>{review.comment}</p>
-                </div>
+              <li key={`${review.reviewer_name}-${review.comment.slice(0, 20)}`}>
+                <ReviewCard review={review} />
               </li>
             ))}
           </ul>
