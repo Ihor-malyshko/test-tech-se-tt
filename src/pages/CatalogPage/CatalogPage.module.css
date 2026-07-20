@@ -1,0 +1,10 @@
+.page {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 48px 64px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 600;
+}
