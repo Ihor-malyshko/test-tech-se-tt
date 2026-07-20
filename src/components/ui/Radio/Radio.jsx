@@ -1,8 +1,15 @@
 import styles from './Radio.module.css';
 
-export default function Radio({ label, checked, onChange, name, value }) {
+export default function Radio({
+  label,
+  checked,
+  onChange,
+  name,
+  value,
+  className = '',
+}) {
   return (
-    <label className={styles.label}>
+    <label className={`${styles.label} ${className}`}>
       <input
         type="radio"
         className={styles.input}

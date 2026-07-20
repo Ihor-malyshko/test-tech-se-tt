@@ -1,4 +1,3 @@
-import { EQUIPMENT_FILTERS } from '@/constants/filters';
 import { apiClient } from './client';
 
 function buildParams(filters, page, limit) {
@@ -12,27 +11,31 @@ function buildParams(filters, page, limit) {
     params.form = filters.form;
   }
 
-  filters.equipment.forEach((key) => {
-    const config = EQUIPMENT_FILTERS.find((item) => item.key === key);
+  if (filters.engine) {
+    params.engine = filters.engine;
+  }
 
-    if (!config) return;
-
-    if (config.apiKey === 'transmission') {
-      params.transmission = config.apiValue;
-    } else {
-      params[key] = true;
-    }
-  });
+  if (filters.transmission) {
+    params.transmission = filters.transmission;
+  }
 
   return params;
 }
 
 export async function getCampers({ filters, page, limit }) {
-  const { data } = await apiClient.get('/campers', {
-    params: buildParams(filters, page, limit),
-  });
+  try {
+    const { data } = await apiClient.get('/campers', {
+      params: buildParams(filters, page, limit),
+    });
 
-  return data;
+    return data;
+  } catch (error) {
+    if (error.response?.status === 404) {
+      return { items: [], total: 0 };
+    }
+
+    throw error;
+  }
 }
 
 export async function getCamperById(id) {

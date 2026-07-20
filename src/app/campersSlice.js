@@ -4,7 +4,8 @@ import { getCampers } from '@/api/campers';
 const initialFilters = {
   location: '',
   form: '',
-  equipment: [],
+  engine: '',
+  transmission: '',
 };
 
 const initialState = {
@@ -47,15 +48,14 @@ const campersSlice = createSlice({
     setForm(state, action) {
       state.filters.form = action.payload;
     },
-    toggleEquipment(state, action) {
-      const key = action.payload;
-      const index = state.filters.equipment.indexOf(key);
-
-      if (index >= 0) {
-        state.filters.equipment.splice(index, 1);
-      } else {
-        state.filters.equipment.push(key);
-      }
+    setEngine(state, action) {
+      state.filters.engine = action.payload;
+    },
+    setTransmission(state, action) {
+      state.filters.transmission = action.payload;
+    },
+    clearFilters(state) {
+      state.filters = { ...initialFilters };
     },
     toggleFavorite(state, action) {
       const id = action.payload;
@@ -103,7 +103,13 @@ const campersSlice = createSlice({
   },
 });
 
-export const { setLocation, setForm, toggleEquipment, toggleFavorite } =
-  campersSlice.actions;
+export const {
+  setLocation,
+  setForm,
+  setEngine,
+  setTransmission,
+  clearFilters,
+  toggleFavorite,
+} = campersSlice.actions;
 
 export default campersSlice.reducer;

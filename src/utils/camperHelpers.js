@@ -1,4 +1,4 @@
-import { EQUIPMENT_FILTERS, VEHICLE_TYPES } from '@/constants/filters';
+import { CAMPER_FORMS, EQUIPMENT_FILTERS } from '@/constants/filters';
 
 export function getCamperBadges(camper) {
   return getCamperFeatureBadges(camper).slice(0, 4);
@@ -15,9 +15,7 @@ export function getCamperFeatureBadges(camper) {
     badges.push(camper.engine.charAt(0).toUpperCase() + camper.engine.slice(1));
   }
 
-  EQUIPMENT_FILTERS.forEach(({ key, label, apiKey }) => {
-    if (apiKey === 'transmission') return;
-
+  EQUIPMENT_FILTERS.forEach(({ key, label }) => {
     if (camper[key]) {
       badges.push(label);
     }
@@ -28,7 +26,7 @@ export function getCamperFeatureBadges(camper) {
 
 export function getVehicleDetails(camper) {
   const formLabel =
-    VEHICLE_TYPES.find(({ value }) => value === camper.form)?.label || camper.form;
+    CAMPER_FORMS.find(({ value }) => value === camper.form)?.label || camper.form;
 
   return [
     { label: 'Form', value: formLabel },
@@ -53,16 +51,12 @@ export function filterCampers(campers, filters) {
       return false;
     }
 
-    for (const key of filters.equipment) {
-      const filterConfig = EQUIPMENT_FILTERS.find((item) => item.key === key);
+    if (filters.engine && camper.engine !== filters.engine) {
+      return false;
+    }
 
-      if (!filterConfig) continue;
-
-      if (filterConfig.apiKey === 'transmission') {
-        if (camper.transmission !== filterConfig.apiValue) return false;
-      } else if (!camper[key]) {
-        return false;
-      }
+    if (filters.transmission && camper.transmission !== filters.transmission) {
+      return false;
     }
 
     return true;

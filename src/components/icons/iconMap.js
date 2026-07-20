@@ -19,6 +19,7 @@ const FILTER_ICONS = {
 
 const TYPE_ICONS = {
   van: IconVan,
+  panelTruck: IconVan,
   fullyIntegrated: IconFullyIntegrated,
   alcove: IconAlcove,
 };
