@@ -1,8 +1,8 @@
 import { configureStore } from '@reduxjs/toolkit';
-import appReducer from './appSlice';
+import campersReducer from './campersSlice';
 
 export const store = configureStore({
   reducer: {
-    app: appReducer,
+    campers: campersReducer,
   },
 });

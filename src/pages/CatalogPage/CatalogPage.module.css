@@ -2,9 +2,34 @@
   max-width: var(--container-width);
   margin: 0 auto;
   padding: 48px 64px;
+  display: flex;
+  gap: 64px;
 }
 
-.title {
-  font-size: 32px;
-  font-weight: 600;
+.listSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.loadMore {
+  align-self: center;
+  min-width: 156px;
+  padding: 0 24px;
+}
+
+.empty {
+  font-size: 18px;
+  color: var(--color-text-secondary);
+  text-align: center;
 }
