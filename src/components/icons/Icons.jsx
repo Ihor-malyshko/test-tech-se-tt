@@ -129,3 +129,79 @@ export function IconAlcove(props) {
     </svg>
   );
 }
+
+export function IconFuel(props) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M3 3h6v10H3V3ZM9 5h1.5l1 2v6H9V5Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <path d="M5.5 6h1M5.5 8.5h1" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconManual(props) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <rect x="2.5" y="3" width="11" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M5 6.5h6M5 9.5h4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconRadio(props) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <rect x="3" y="5" width="10" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
+      <circle cx="8" cy="8.5" r="1.5" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M6 5V3.5M10 5V3.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconRefrigerator(props) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <rect x="4" y="2" width="8" height="12" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M4 7h8M6.5 4.5v1M6.5 9v1" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconMicrowave(props) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <rect x="2.5" y="4" width="11" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
+      <rect x="4.5" y="6" width="5" height="4" rx="0.5" stroke="currentColor" strokeWidth="1.2" />
+      <path d="M11 7v4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconGas(props) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M8 2.5c2 2.5 3.5 4 3.5 5.75a3.5 3.5 0 1 1-7 0C4.5 6.5 6 5 8 2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+    </svg>
+  );
+}
+
+export function IconWater(props) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M8 3s3 3.25 3 5.75a3 3 0 1 1-6 0C5 6.25 8 3 8 3Z"
+        stroke="currentColor"
+        strokeWidth="1.2"
+      />
+    </svg>
+  );
+}

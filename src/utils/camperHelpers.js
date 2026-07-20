@@ -1,4 +1,47 @@
 import { CAMPER_FORMS, EQUIPMENT_FILTERS } from '@/constants/filters';
+import {
+  IconAC,
+  IconAlcove,
+  IconAutomatic,
+  IconBathroom,
+  IconFuel,
+  IconFullyIntegrated,
+  IconGas,
+  IconKitchen,
+  IconManual,
+  IconMicrowave,
+  IconRadio,
+  IconRefrigerator,
+  IconTV,
+  IconVan,
+  IconWater,
+} from '@/components/icons/Icons';
+
+const BADGE_ICONS = {
+  Automatic: IconAutomatic,
+  Manual: IconManual,
+  Petrol: IconFuel,
+  Diesel: IconFuel,
+  Hybrid: IconFuel,
+  Electric: IconFuel,
+  Alcove: IconAlcove,
+  'Panel Van': IconVan,
+  Integrated: IconFullyIntegrated,
+  'Semi Integrated': IconFullyIntegrated,
+  AC: IconAC,
+  Kitchen: IconKitchen,
+  TV: IconTV,
+  Bathroom: IconBathroom,
+  Radio: IconRadio,
+  Refrigerator: IconRefrigerator,
+  Microwave: IconMicrowave,
+  Gas: IconGas,
+  Water: IconWater,
+};
+
+export function getBadgeIcon(label) {
+  return BADGE_ICONS[label] || null;
+}
 
 export function getCamperBadges(camper) {
   return getCamperFeatureBadges(camper).slice(0, 4);
@@ -7,8 +50,15 @@ export function getCamperBadges(camper) {
 export function getCamperFeatureBadges(camper) {
   const badges = [];
 
+  const formLabel = CAMPER_FORMS.find(({ value }) => value === camper.form)?.label;
+  if (formLabel) {
+    badges.push(formLabel);
+  }
+
   if (camper.transmission === 'automatic') {
     badges.push('Automatic');
+  } else if (camper.transmission === 'manual') {
+    badges.push('Manual');
   }
 
   if (camper.engine) {
