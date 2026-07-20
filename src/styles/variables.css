@@ -1,8 +1,9 @@
 :root {
   --color-bg: #ffffff;
   --color-surface: #ffffff;
+  --color-surface-muted: #F7F7F7;
   --color-input-bg: #f2f4f7;
-  --color-badge-bg: #f2f4f7;
+  --color-badge-bg: #F2F4F7;
   --color-page-bg: #ffffff;
 
   --color-text: #101828;
