@@ -1,16 +1,38 @@
 :root {
-  --color-bg: #f8fafc;
+  --color-bg: #ffffff;
   --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-border: #e2e8f0;
-  --color-primary: #2563eb;
+  --color-input-bg: #f2f4f7;
+  --color-badge-bg: #f2f4f7;
 
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', monospace;
+  --color-text: #101828;
+  --color-text-secondary: #717171;
+  --color-text-muted: #475467;
+  --color-text-inverse: #ffffff;
+
+  --color-border: #dadde1;
+  --color-border-input: #dadde1;
+
+  --color-button: #718816;
+  --color-button-hover: #5f7312;
+
+  --color-accent: #e44848;
+  --color-rating: #f2c94c;
+
+  --color-error: #e44848;
+  --color-overlay: rgba(0, 0, 0, 0.45);
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 200px;
 
   --spacing-xs: 0.5rem;
   --spacing-sm: 0.75rem;
   --spacing-md: 1rem;
   --spacing-lg: 1.5rem;
+  --spacing-xl: 2.5rem;
+
+  --container-width: 1440px;
+  --header-height: 72px;
 }

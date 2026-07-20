@@ -1,0 +1,31 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 60px;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: background-color 0.2s ease;
+}
+
+.primary {
+  background-color: var(--color-button);
+  color: var(--color-text-inverse);
+}
+
+.primary:hover {
+  background-color: var(--color-button-hover);
+}
+
+.secondary {
+  background-color: var(--color-input-bg);
+  color: var(--color-text);
+}
+
+.secondary:hover {
+  background-color: var(--color-border);
+}
