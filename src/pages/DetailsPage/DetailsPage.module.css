@@ -89,8 +89,14 @@
 .infoColumn {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
   min-width: 0;
+}
+
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .title {
@@ -120,49 +126,22 @@
   flex-shrink: 0;
 }
 
-.priceBlock {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .price {
+  margin: 0;
   font-size: 24px;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.favorite {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  background: none;
-  padding: 0;
-  color: var(--color-border);
-}
-
-.favoriteActive {
-  color: var(--color-accent);
-}
-
-.favoriteActive .heartIcon {
-  fill: var(--color-accent);
-}
-
-.heartIcon {
-  width: 24px;
-  height: 24px;
-}
-
 .description {
+  margin: 0;
   font-size: 16px;
   line-height: 1.5;
   color: var(--color-text-muted);
 }
 
 .sectionTitle {
-  margin: 8px 0 0;
+  margin: 0 0 16px;
   font-size: 20px;
   font-weight: 600;
   line-height: 1.2;
@@ -172,6 +151,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.specsDivider {
+  height: 1px;
+  margin: 16px 0;
+  background-color: var(--color-border);
 }
 
 .vehicleList {

@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import { getCamperById } from '@/api/campers';
-import { toggleFavorite } from '@/app/campersSlice';
 import Badge from '@/components/ui/Badge/Badge';
 import Button from '@/components/ui/Button/Button';
+import GrayBlock from '@/components/ui/GrayBlock/GrayBlock';
 import Input from '@/components/ui/Input/Input';
 import Rating from '@/components/ui/Rating/Rating';
 import Loader from '@/components/Loader/Loader';
-import { IconHeart, IconPin } from '@/components/icons/Icons';
+import { IconPin } from '@/components/icons/Icons';
 import { formatPrice } from '@/utils/formatPrice';
 import {
+  getBadgeIcon,
   getCamperFeatureBadges,
   getVehicleDetails,
 } from '@/utils/camperHelpers';
@@ -19,8 +19,6 @@ import styles from './DetailsPage.module.css';
 
 export default function DetailsPage() {
   const { id } = useParams();
-  const dispatch = useDispatch();
-  const isFavorite = useSelector((state) => state.campers.favorites.includes(id));
 
   const [camper, setCamper] = useState(null);
   const [status, setStatus] = useState('loading');
@@ -164,50 +162,47 @@ export default function DetailsPage() {
         )}
 
         <div className={styles.infoColumn}>
-          <h1 className={styles.title}>{camper.name}</h1>
+          <GrayBlock className={styles.infoBlock}>
+            <h1 className={styles.title}>{camper.name}</h1>
 
-          <div className={styles.meta}>
-            <Rating
-              variant="compact"
-              value={camper.rating}
-              reviewCount={camper.reviews?.length || 0}
-            />
-            <span className={styles.location}>
-              <IconPin className={styles.locationIcon} />
-              {camper.location}
-            </span>
-          </div>
+            <div className={styles.meta}>
+              <Rating
+                variant="compact"
+                value={camper.rating}
+                reviewCount={camper.reviews?.length || 0}
+              />
+              <span className={styles.location}>
+                <IconPin className={styles.locationIcon} />
+                {camper.location}
+              </span>
+            </div>
 
-          <div className={styles.priceBlock}>
-            <span className={styles.price}>{formatPrice(camper.price)}</span>
-            <button
-              type="button"
-              className={`${styles.favorite} ${isFavorite ? styles.favoriteActive : ''}`}
-              aria-label="Add to favorites"
-              onClick={() => dispatch(toggleFavorite(id))}
-            >
-              <IconHeart className={styles.heartIcon} />
-            </button>
-          </div>
+            <p className={styles.price}>{formatPrice(camper.price)}</p>
+            <p className={styles.description}>{camper.description}</p>
+          </GrayBlock>
 
-          <p className={styles.description}>{camper.description}</p>
+          <GrayBlock>
+            <h2 className={styles.sectionTitle}>Vehicle details</h2>
 
-          <h2 className={styles.sectionTitle}>Vehicle details</h2>
+            <div className={styles.badges}>
+              {badges.map((badge) => (
+                <Badge key={badge} icon={getBadgeIcon(badge)}>
+                  {badge}
+                </Badge>
+              ))}
+            </div>
 
-          <div className={styles.badges}>
-            {badges.map((badge) => (
-              <Badge key={badge}>{badge}</Badge>
-            ))}
-          </div>
+            <div className={styles.specsDivider} />
 
-          <dl className={styles.vehicleList}>
-            {vehicleDetails.map(({ label, value }) => (
-              <div key={label} className={styles.vehicleItem}>
-                <dt className={styles.vehicleLabel}>{label}</dt>
-                <dd className={styles.vehicleValue}>{value}</dd>
-              </div>
-            ))}
-          </dl>
+            <dl className={styles.vehicleList}>
+              {vehicleDetails.map(({ label, value }) => (
+                <div key={label} className={styles.vehicleItem}>
+                  <dt className={styles.vehicleLabel}>{label}</dt>
+                  <dd className={styles.vehicleValue}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </GrayBlock>
         </div>
       </div>
 
