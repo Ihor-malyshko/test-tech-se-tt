@@ -1,5 +1,5 @@
 import styles from './Input.module.css';
-import { IconPin } from '@/components/icons/Icons';
+import { IconAlert, IconPin } from '@/components/icons/Icons';
 
 export default function Input({
   label,
@@ -10,7 +10,16 @@ export default function Input({
   ...props
 }) {
   const inputId = id || label?.toLowerCase().replace(/\s+/g, '-');
-  const Icon = icon === 'pin' ? IconPin : null;
+  const LeftIcon = icon === 'pin' ? IconPin : null;
+
+  const inputClassName = [
+    styles.input,
+    LeftIcon && styles.inputWithIcon,
+    error && styles.inputError,
+    error && styles.inputWithErrorIcon,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className={`${styles.field} ${className}`}>
@@ -20,12 +29,9 @@ export default function Input({
         </label>
       )}
       <div className={styles.inputWrap}>
-        {Icon && <Icon className={styles.icon} />}
-        <input
-          id={inputId}
-          className={`${styles.input} ${Icon ? styles.inputWithIcon : ''} ${error ? styles.inputError : ''}`}
-          {...props}
-        />
+        {LeftIcon && <LeftIcon className={styles.icon} />}
+        <input id={inputId} className={inputClassName} {...props} />
+        {error && <IconAlert className={styles.errorIcon} />}
       </div>
       {error && <span className={styles.error}>{error}</span>}
     </div>
