@@ -34,22 +34,19 @@
   padding: 0;
 }
 
-.topRow {
+.pageGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 40px;
-  align-items: start;
-  margin-bottom: 44px;
-}
-
-.bottomRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 400px;
-  gap: 40px;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    'gallery info'
+    'reviews booking';
+  gap: 40px 72px;
   align-items: start;
 }
 
 .gallery {
+  grid-area: gallery;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -63,12 +60,12 @@
 }
 
 .thumbs {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
 
 .thumbButton {
-  flex: 1;
   border: 2px solid transparent;
   border-radius: var(--radius-sm);
   padding: 0;
@@ -87,6 +84,7 @@
 }
 
 .infoColumn {
+  grid-area: info;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -192,6 +190,7 @@
 }
 
 .reviewsColumn {
+  grid-area: reviews;
   min-width: 0;
 }
 
@@ -205,6 +204,7 @@
 }
 
 .bookingCard {
+  grid-area: booking;
   width: 100%;
   padding: 32px;
   border: 1px solid var(--color-border);

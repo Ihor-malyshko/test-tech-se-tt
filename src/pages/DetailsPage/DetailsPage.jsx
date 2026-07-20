@@ -135,7 +135,7 @@ export default function DetailsPage() {
         </div>
       )}
 
-      <div className={styles.topRow}>
+      <div className={styles.pageGrid}>
         {gallery.length > 0 && (
           <div className={styles.gallery}>
             <img src={mainImage} alt={camper.name} className={styles.mainImage} />
@@ -204,9 +204,7 @@ export default function DetailsPage() {
             </dl>
           </GrayBlock>
         </div>
-      </div>
 
-      <div className={styles.bottomRow}>
         <div className={styles.reviewsColumn}>
           <h2 className={styles.sectionTitle}>Reviews</h2>
 
