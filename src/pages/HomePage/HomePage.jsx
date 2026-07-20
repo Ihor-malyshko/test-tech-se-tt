@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import Button from '@/components/ui/Button/Button';
 import styles from './HomePage.module.css';
 
-const HERO_IMAGE = 'https://ftp.goit.study/img/campers-test-task/2-1.webp';
+const HERO_IMAGE = '/hero.png';
 
 export default function HomePage() {
   return (
