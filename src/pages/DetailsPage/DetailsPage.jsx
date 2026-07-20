@@ -16,11 +16,6 @@ import {
 } from '@/utils/camperHelpers';
 import styles from './DetailsPage.module.css';
 
-const TABS = {
-  features: 'Features',
-  reviews: 'Reviews',
-};
-
 function ReviewStars({ value }) {
   return (
     <div className={styles.reviewStars}>
@@ -52,7 +47,6 @@ export default function DetailsPage() {
 
   const [camper, setCamper] = useState(null);
   const [status, setStatus] = useState('loading');
-  const [activeTab, setActiveTab] = useState('features');
   const [selectedImage, setSelectedImage] = useState(0);
   const [form, setForm] = useState({
     name: '',
@@ -162,9 +156,35 @@ export default function DetailsPage() {
         </div>
       )}
 
-      <div className={styles.header}>
-        <div className={styles.headerMain}>
+      <div className={styles.topRow}>
+        {gallery.length > 0 && (
+          <div className={styles.gallery}>
+            <img src={mainImage} alt={camper.name} className={styles.mainImage} />
+
+            <div className={styles.thumbs}>
+              {gallery.slice(0, 4).map((image, index) => {
+                const thumbSrc = image.thumb || image.original;
+
+                return (
+                  <button
+                    key={thumbSrc}
+                    type="button"
+                    className={`${styles.thumbButton} ${
+                      selectedImage === index ? styles.thumbActive : ''
+                    }`}
+                    onClick={() => setSelectedImage(index)}
+                  >
+                    <img src={thumbSrc} alt="" className={styles.thumbImage} />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        <div className={styles.infoColumn}>
           <h1 className={styles.title}>{camper.name}</h1>
+
           <div className={styles.meta}>
             <Rating
               variant="compact"
@@ -176,100 +196,58 @@ export default function DetailsPage() {
               {camper.location}
             </span>
           </div>
-        </div>
 
-        <div className={styles.priceBlock}>
-          <span className={styles.price}>{formatPrice(camper.price)}</span>
-          <button
-            type="button"
-            className={`${styles.favorite} ${isFavorite ? styles.favoriteActive : ''}`}
-            aria-label="Add to favorites"
-            onClick={() => dispatch(toggleFavorite(id))}
-          >
-            <IconHeart className={styles.heartIcon} />
-          </button>
-        </div>
-      </div>
-
-      {gallery.length > 0 && (
-        <div className={styles.gallery}>
-          <img src={mainImage} alt={camper.name} className={styles.mainImage} />
-
-          <div className={styles.thumbs}>
-            {gallery.slice(0, 3).map((image, index) => {
-              const thumbSrc = image.thumb || image.original;
-
-              return (
-                <button
-                  key={thumbSrc}
-                  type="button"
-                  className={`${styles.thumbButton} ${
-                    selectedImage === index ? styles.thumbActive : ''
-                  }`}
-                  onClick={() => setSelectedImage(index)}
-                >
-                  <img src={thumbSrc} alt="" className={styles.thumbImage} />
-                </button>
-              );
-            })}
+          <div className={styles.priceBlock}>
+            <span className={styles.price}>{formatPrice(camper.price)}</span>
+            <button
+              type="button"
+              className={`${styles.favorite} ${isFavorite ? styles.favoriteActive : ''}`}
+              aria-label="Add to favorites"
+              onClick={() => dispatch(toggleFavorite(id))}
+            >
+              <IconHeart className={styles.heartIcon} />
+            </button>
           </div>
-        </div>
-      )}
 
-      <p className={styles.description}>{camper.description}</p>
+          <p className={styles.description}>{camper.description}</p>
 
-      <div className={styles.content}>
-        <div className={styles.left}>
-          <div className={styles.tabs} role="tablist">
-            {Object.entries(TABS).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={activeTab === key}
-                className={`${styles.tab} ${activeTab === key ? styles.tabActive : ''}`}
-                onClick={() => setActiveTab(key)}
-              >
-                {label}
-              </button>
+          <h2 className={styles.sectionTitle}>Vehicle details</h2>
+
+          <div className={styles.badges}>
+            {badges.map((badge) => (
+              <Badge key={badge}>{badge}</Badge>
             ))}
           </div>
 
-          {activeTab === 'features' && (
-            <div className={styles.tabPanel}>
-              <div className={styles.badges}>
-                {badges.map((badge) => (
-                  <Badge key={badge}>{badge}</Badge>
-                ))}
+          <dl className={styles.vehicleList}>
+            {vehicleDetails.map(({ label, value }) => (
+              <div key={label} className={styles.vehicleItem}>
+                <dt className={styles.vehicleLabel}>{label}</dt>
+                <dd className={styles.vehicleValue}>{value}</dd>
               </div>
+            ))}
+          </dl>
+        </div>
+      </div>
 
-              <dl className={styles.vehicleGrid}>
-                {vehicleDetails.map(({ label, value }) => (
-                  <div key={label} className={styles.vehicleItem}>
-                    <dt className={styles.vehicleLabel}>{label}</dt>
-                    <dd className={styles.vehicleValue}>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
+      <div className={styles.bottomRow}>
+        <div className={styles.reviewsColumn}>
+          <h2 className={styles.sectionTitle}>Reviews</h2>
 
-          {activeTab === 'reviews' && (
-            <ul className={styles.reviews}>
-              {(camper.reviews || []).map((review) => (
-                <li key={`${review.reviewer_name}-${review.comment.slice(0, 20)}`} className={styles.review}>
-                  <div className={styles.avatar}>{getInitials(review.reviewer_name)}</div>
-                  <div className={styles.reviewBody}>
-                    <div className={styles.reviewHeader}>
-                      <span className={styles.reviewerName}>{review.reviewer_name}</span>
-                      <ReviewStars value={review.reviewer_rating} />
-                    </div>
-                    <p className={styles.reviewComment}>{review.comment}</p>
+          <ul className={styles.reviews}>
+            {(camper.reviews || []).map((review) => (
+              <li key={`${review.reviewer_name}-${review.comment.slice(0, 20)}`} className={styles.review}>
+                <div className={styles.avatar}>{getInitials(review.reviewer_name)}</div>
+                <div className={styles.reviewBody}>
+                  <div className={styles.reviewHeader}>
+                    <span className={styles.reviewerName}>{review.reviewer_name}</span>
+                    <ReviewStars value={review.reviewer_rating} />
                   </div>
-                </li>
-              ))}
-            </ul>
-          )}
+                  <p className={styles.reviewComment}>{review.comment}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <aside className={styles.bookingCard}>
