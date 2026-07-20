@@ -12,7 +12,7 @@ const initialState = {
   total: 0,
   page: 1,
   limit: 4,
-  status: 'idle',
+  status: 'loading',
   error: null,
   filters: initialFilters,
   appliedFilters: initialFilters,

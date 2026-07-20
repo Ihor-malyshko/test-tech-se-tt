@@ -2,14 +2,18 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import FiltersSidebar from '@/components/FiltersSidebar/FiltersSidebar';
 import CamperCard from '@/components/CamperCard/CamperCard';
+import Loader from '@/components/Loader/Loader';
+import EmptyState from '@/components/EmptyState/EmptyState';
 import Button from '@/components/ui/Button/Button';
 import { loadMoreCampers, searchCampers } from '@/app/campersSlice';
 import styles from './CatalogPage.module.css';
 
 export default function CatalogPage() {
   const dispatch = useDispatch();
-  const { items, total } = useSelector((state) => state.campers);
+  const { items, total, status } = useSelector((state) => state.campers);
+  const isLoading = status === 'loading';
   const hasMore = items.length < total;
+  const showEmpty = status === 'succeeded' && !items.length;
 
   useEffect(() => {
     dispatch(searchCampers());
@@ -20,15 +24,23 @@ export default function CatalogPage() {
       <FiltersSidebar />
 
       <div className={styles.listSection}>
-        <ul className={styles.list}>
-          {items.map((camper) => (
-            <li key={camper.id}>
-              <CamperCard camper={camper} />
-            </li>
-          ))}
-        </ul>
+        {showEmpty && <EmptyState />}
 
-        {hasMore && (
+        {!showEmpty && (
+          <div className={styles.listWrapper}>
+            {isLoading && <Loader />}
+
+            <ul className={styles.list}>
+              {items.map((camper) => (
+                <li key={camper.id}>
+                  <CamperCard camper={camper} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {hasMore && !isLoading && (
           <Button
             variant="secondary"
             className={styles.loadMore}
@@ -36,10 +48,6 @@ export default function CatalogPage() {
           >
             Load More
           </Button>
-        )}
-
-        {!items.length && (
-          <p className={styles.empty}>No campers found for selected filters.</p>
         )}
       </div>
     </section>
