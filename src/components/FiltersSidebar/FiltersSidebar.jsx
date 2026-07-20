@@ -1,9 +1,9 @@
 import { useDispatch, useSelector } from 'react-redux';
 import Input from '@/components/ui/Input/Input';
-import Checkbox from '@/components/ui/Checkbox/Checkbox';
-import Radio from '@/components/ui/Radio/Radio';
+import FilterButton from '@/components/ui/FilterButton/FilterButton';
 import Button from '@/components/ui/Button/Button';
-import { EQUIPMENT_FILTERS, VEHICLE_TYPES } from '@/constants/filters';
+import { SIDEBAR_EQUIPMENT, VEHICLE_TYPES } from '@/constants/filters';
+import { getFilterIcon, getTypeIcon } from '@/components/icons/iconMap';
 import {
   searchCampers,
   setForm,
@@ -20,6 +20,7 @@ export default function FiltersSidebar() {
     <aside className={styles.sidebar}>
       <Input
         label="Location"
+        icon="pin"
         placeholder="Kyiv, Ukraine"
         value={location}
         onChange={(event) => dispatch(setLocation(event.target.value))}
@@ -30,31 +31,37 @@ export default function FiltersSidebar() {
 
         <div className={styles.section}>
           <h3 className={styles.sectionTitle}>Vehicle equipment</h3>
-          <div className={styles.checkboxList}>
-            {EQUIPMENT_FILTERS.map(({ key, label }) => (
-              <Checkbox
-                key={key}
-                label={label}
-                checked={equipment.includes(key)}
-                onChange={() => dispatch(toggleEquipment(key))}
-              />
-            ))}
+          <div className={styles.grid}>
+            {SIDEBAR_EQUIPMENT.map(({ key, label }) => {
+              const Icon = getFilterIcon(key);
+              return (
+                <FilterButton
+                  key={key}
+                  label={label}
+                  icon={Icon}
+                  active={equipment.includes(key)}
+                  onClick={() => dispatch(toggleEquipment(key))}
+                />
+              );
+            })}
           </div>
         </div>
 
         <div className={styles.section}>
           <h3 className={styles.sectionTitle}>Vehicle type</h3>
-          <div className={styles.radioList}>
-            {VEHICLE_TYPES.map(({ value, label }) => (
-              <Radio
-                key={value}
-                name="vehicleType"
-                label={label}
-                value={value}
-                checked={form === value}
-                onChange={() => dispatch(setForm(value))}
-              />
-            ))}
+          <div className={styles.typeGrid}>
+            {VEHICLE_TYPES.map(({ value, label }) => {
+              const Icon = getTypeIcon(value);
+              return (
+                <FilterButton
+                  key={value}
+                  label={label}
+                  icon={Icon}
+                  active={form === value}
+                  onClick={() => dispatch(setForm(form === value ? '' : value))}
+                />
+              );
+            })}
           </div>
         </div>
       </div>

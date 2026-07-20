@@ -21,32 +21,3 @@ export function getCamperBadges(camper) {
 
   return badges.slice(0, 4);
 }
-
-export function filterCampers(campers, filters) {
-  return campers.filter((camper) => {
-    if (
-      filters.location &&
-      !camper.location.toLowerCase().includes(filters.location.toLowerCase())
-    ) {
-      return false;
-    }
-
-    if (filters.form && camper.form !== filters.form) {
-      return false;
-    }
-
-    for (const key of filters.equipment) {
-      const filterConfig = EQUIPMENT_FILTERS.find((item) => item.key === key);
-
-      if (!filterConfig) continue;
-
-      if (filterConfig.apiKey === 'transmission') {
-        if (camper.transmission !== filterConfig.apiValue) return false;
-      } else if (!camper[key]) {
-        return false;
-      }
-    }
-
-    return true;
-  });
-}

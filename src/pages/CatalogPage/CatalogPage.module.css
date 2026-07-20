@@ -1,9 +1,10 @@
 .page {
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: 48px 64px;
+  padding: 48px 64px 64px;
   display: flex;
-  gap: 64px;
+  gap: 72px;
+  align-items: flex-start;
 }
 
 .listSection {
@@ -12,6 +13,7 @@
   flex-direction: column;
   gap: 40px;
   position: relative;
+  min-width: 0;
 }
 
 .listWrapper {
@@ -25,7 +27,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 40px;
 }
 
 .loadMore {

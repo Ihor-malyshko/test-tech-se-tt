@@ -17,6 +17,7 @@
 .logo {
   font-size: 20px;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--color-text);
 }
 
@@ -26,15 +27,19 @@
 
 .nav {
   display: flex;
-  gap: 32px;
+  gap: 40px;
 }
 
 .link {
   position: relative;
-  padding: 8px 0;
+  padding: 4px 0 8px;
   font-size: 16px;
   font-weight: 500;
   color: var(--color-text);
+}
+
+.linkActive {
+  font-weight: 600;
 }
 
 .linkActive::after {

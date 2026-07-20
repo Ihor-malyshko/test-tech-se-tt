@@ -4,6 +4,11 @@
   gap: 4px;
 }
 
+.starIcon {
+  color: var(--color-rating);
+  flex-shrink: 0;
+}
+
 .stars {
   display: inline-flex;
   gap: 2px;

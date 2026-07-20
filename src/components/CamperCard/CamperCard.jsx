@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import Badge from '@/components/ui/Badge/Badge';
 import Button from '@/components/ui/Button/Button';
 import Rating from '@/components/ui/Rating/Rating';
+import { IconHeart, IconPin } from '@/components/icons/Icons';
 import { toggleFavorite } from '@/app/campersSlice';
 import { formatPrice } from '@/utils/formatPrice';
 import { getCamperBadges } from '@/utils/camperHelpers';
@@ -18,7 +19,7 @@ export default function CamperCard({ camper }) {
       <img src={image} alt={camper.name} className={styles.image} />
 
       <div className={styles.content}>
-        <div className={styles.header}>
+        <div className={styles.topRow}>
           <h2 className={styles.title}>{camper.name}</h2>
           <div className={styles.priceBlock}>
             <span className={styles.price}>{formatPrice(camper.price)}</span>
@@ -28,32 +29,41 @@ export default function CamperCard({ camper }) {
               aria-label="Add to favorites"
               onClick={() => dispatch(toggleFavorite(camper.id))}
             >
-              ♥
+              <IconHeart className={styles.heartIcon} />
             </button>
           </div>
         </div>
 
         <div className={styles.meta}>
-          <Rating value={camper.rating} reviewCount={camper.reviews?.length || 0} />
-          <span className={styles.location}>{camper.location}</span>
+          <Rating
+            variant="compact"
+            value={camper.rating}
+            reviewCount={camper.reviews?.length || 0}
+          />
+          <span className={styles.location}>
+            <IconPin className={styles.locationIcon} />
+            {camper.location}
+          </span>
         </div>
 
         <p className={styles.description}>{camper.description}</p>
 
-        <div className={styles.badges}>
-          {badges.map((badge) => (
-            <Badge key={badge}>{badge}</Badge>
-          ))}
-        </div>
+        <div className={styles.footer}>
+          <div className={styles.badges}>
+            {badges.map((badge) => (
+              <Badge key={badge}>{badge}</Badge>
+            ))}
+          </div>
 
-        <a
-          href={`/catalog/${camper.id}`}
-          target="_blank"
-          rel="noreferrer"
-          className={styles.link}
-        >
-          <Button>Show more</Button>
-        </a>
+          <a
+            href={`/catalog/${camper.id}`}
+            target="_blank"
+            rel="noreferrer"
+            className={styles.link}
+          >
+            <Button size="sm">Show more</Button>
+          </a>
+        </div>
       </div>
     </article>
   );

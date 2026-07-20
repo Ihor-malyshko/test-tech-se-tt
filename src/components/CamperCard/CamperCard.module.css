@@ -1,12 +1,12 @@
 .card {
   display: flex;
   gap: 24px;
-  padding-bottom: 24px;
+  padding-bottom: 32px;
   border-bottom: 1px solid var(--color-border);
 }
 
 .image {
-  width: 290px;
+  width: 292px;
   height: 320px;
   object-fit: cover;
   border-radius: var(--radius-sm);
@@ -17,10 +17,11 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+  min-width: 0;
 }
 
-.header {
+.topRow {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -30,29 +31,40 @@
 .title {
   font-size: 24px;
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .priceBlock {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .price {
   font-size: 24px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .favorite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: none;
   background: none;
-  font-size: 24px;
+  padding: 0;
   color: var(--color-border);
-  line-height: 1;
 }
 
-.favoriteActive {
-  color: var(--color-accent);
+.favoriteActive .heartIcon {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+.heartIcon {
+  width: 24px;
+  height: 24px;
 }
 
 .meta {
@@ -63,22 +75,44 @@
 }
 
 .location {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 16px;
   color: var(--color-text-secondary);
+}
+
+.locationIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 .description {
   font-size: 16px;
   line-height: 1.5;
   color: var(--color-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .badges {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  flex: 1;
 }
 
 .link {
-  align-self: flex-start;
+  flex-shrink: 0;
 }
